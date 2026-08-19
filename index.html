@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عجلة الحظ - EraaSoft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen p-4 text-slate-800 overflow-x-hidden relative">
+
+    <!-- Subtle Pattern Layer -->
+    <div class="absolute inset-0 bg-pattern pointer-events-none"></div>
+
+    <!-- Header Section -->
+    <header class="text-center my-3 space-y-3 flex flex-col items-center z-10">
+        
+        <!-- EraaSoft Logo Header Banner -->
+        <div class="flex items-center gap-3 px-8 py-3 rounded-2xl bg-white/90 border-2 border-sky-300 shadow-xl backdrop-blur-md transform transition hover:scale-105">
+            <div class="w-10 h-10 bg-sky-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md">
+                E
+            </div>
+            <div class="text-right">
+                <span class="block font-black text-2xl tracking-tight text-sky-950 leading-none">Eraa<span class="text-amber-500">Soft</span></span>
+                <span class="text-[11px] font-bold text-sky-600 tracking-widest uppercase">For Training & Solutions</span>
+            </div>
+        </div>
+
+        <h1 class="text-3xl md:text-5xl font-black tracking-tight text-sky-950 drop-shadow-sm">
+            لف العجلة واكسب هديتك!
+        </h1>
+        <p class="text-sky-800 font-semibold text-sm md:text-base max-w-md mx-auto">
+            جرب حظك الآن مع إيراسوفت واحصل على خصومات وجوائز فورية
+        </p>
+    </header>
+
+    <!-- Main Spinner Section -->
+    <main class="relative flex flex-col items-center justify-center my-auto z-10">
+        
+        <!-- Pointer Arrow -->
+        <div class="pointer absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-14 z-30 flex justify-center items-center">
+            <svg width="45" height="55" viewBox="0 0 45 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.5 55L0 10C0 4.47715 4.47715 0 10 0H35C40.5228 0 45 4.47715 45 10L22.5 55Z" fill="url(#pointer-gradient)"/>
+                <path d="M22.5 48L5 8H40L22.5 48Z" fill="#FFF" opacity="0.4"/>
+                <defs>
+                    <linearGradient id="pointer-gradient" x1="22.5" y1="0" x2="22.5" y2="55" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#EA580C"/>
+                        <stop offset="1" stop-color="#F97316"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- Wheel Outer Ring -->
+        <div class="wheel-container p-3 bg-white border-4 border-sky-400/80 shadow-2xl">
+            <canvas id="wheelCanvas" width="380" height="380" class="rounded-full max-w-[88vw] max-h-[88vw] sm:w-[420px] sm:h-[420px]"></canvas>
+            
+            <!-- Center Logo Cap -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-full border-4 border-amber-400 shadow-xl flex items-center justify-center z-20 pointer-events-none p-1">
+                <div class="w-full h-full bg-gradient-to-br from-sky-900 to-sky-950 rounded-full flex flex-col items-center justify-center text-center p-1 shadow-inner">
+                    <span class="text-white font-black text-xs sm:text-sm tracking-tight leading-none">Eraa<span class="text-amber-400">Soft</span></span>
+                    <span class="text-[9px] text-amber-300 font-bold mt-1">SPIN</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <button id="spinBtn" onclick="spin()" class="spin-btn mt-6 px-10 py-4 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xl rounded-2xl shadow-xl transition-all transform active:scale-95 flex items-center gap-3 border-2 border-amber-200">
+            <span>لف العجلة وكسب يلا </span>
+            <svg class="w-6 h-6 animate-spin hidden text-slate-950" id="btnSpinner" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+        </button>
+    </main>
+
+    <!-- Footer -->
+    <footer class="my-3 text-center text-xs font-bold text-sky-800/80 z-10">
+        <p>© جميع الحقوق محفوظة لـ EraaSoft - نتمنى لكم حظاً سعيداً 🎉</p>
+    </footer>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="fixed inset-0 bg-sky-950/70 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white border-4 border-sky-300 rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl relative transform transition-all scale-90" id="modalCard">
+            
+            <!-- EraaSoft Branding Header Icon -->
+            <div class="w-20 h-20 bg-gradient-to-tr from-amber-400 to-orange-500 rounded-full flex items-center justify-center mx-auto -mt-14 shadow-xl border-4 border-white text-3xl">
+                🎁
+            </div>
+
+            <div class="mt-4 text-xs font-extrabold text-sky-600 tracking-wider uppercase">EraaSoft Event</div>
+            <h3 class="text-slate-900 font-bold text-xl mt-1">مبروك! النتيجة هي:</h3>
+            
+            <!-- Prize Display -->
+            <div class="my-5 py-4 px-3 bg-sky-50 border-2 border-sky-200 rounded-2xl shadow-inner">
+                <span id="prizeText" class="text-2xl sm:text-3xl font-black text-sky-900">
+                    ---
+                </span>
+            </div>
+
+            <p class="text-sm text-slate-600 mb-6 leading-relaxed font-semibold" id="prizeDesc">
+                توجه إلى مسئول منصة EraaSoft لاستلام ميزتك أو التوجيه الخاص بها!
+            </p>
+
+            <button onclick="closeModal()" class="w-full py-3.5 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black rounded-xl shadow-lg transition transform active:scale-95 text-lg">
+                تأكيد واستمرار
+            </button>
+        </div>
+    </div>
+
+<script src="main.js"></script>
+</body>
+</html>
